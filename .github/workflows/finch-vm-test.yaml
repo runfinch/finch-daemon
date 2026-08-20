@@ -12,7 +12,7 @@ on:
       - '**.md'
   workflow_dispatch:
 env:
-  GO_VERSION: '1.26.11'
+  GO_VERSION: '1.26.12'
   GOTOOLCHAIN: 'auto'
 jobs:
   mac-test-e2e:
@@ -67,8 +67,6 @@ jobs:
       - name: Checkout mainline finch repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # TODO: revert to main
-          ref: updated-finch-core-nerdctl
           repository: runfinch/finch
           fetch-depth: 0
           persist-credentials: false
