@@ -11,12 +11,14 @@ updates:
       docker:
         patterns:
           - "github.com/docker/docker"
+          - "github.com/moby/moby"
           - "github.com/docker/cli"
       project-dependency:
         patterns:
           - "*"
         exclude-patterns:
           - "github.com/docker/docker"
+          - "github.com/moby/moby"
           - "github.com/docker/cli"
     ignore:
       # Only allow patch version bumps for containerd/nerdctl as minor version bumps should be intentional
@@ -29,7 +31,7 @@ updates:
           - "version-update:semver-minor"
           - "version-update:semver-major"
         # TODO: containerd/api v1.12.0 is broken with containerd 2.3
-        # Remove this once we upgrade to containerd 2.4.x
+        # Remove this once we upgrade to containerd 2.4.x (or later)
       - dependency-name: "github.com/containerd/containerd/api"
   - package-ecosystem: "github-actions"
     directory: "/"
